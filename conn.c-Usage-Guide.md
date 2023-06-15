@@ -443,12 +443,26 @@ $'=/  m  (strand ,vase)  ;<  our=@p  bind:m  get-our  ;<  code=@p  bind:m  (scry
 
 ### `+vats`
 
+#### `+vats %base %kids`
 ```
 /path/to/click -kp /path/to/pier/zod \
-$'=/  m  (strand ,vase)  ;<  our=@p  bind:m  get-our  ;<  now=@da  bind:m  get-time  (pure:m !>((crip ~(ram re [%rose [~ ~ ~] (report-vats our now)]))))' \
+$'=/  m  (strand ,vase)  ;<  our=@p  bind:m  get-our  ;<  now=@da  bind:m  get-time  (pure:m !>((crip ~(ram re [%rose [~ ~ ~] (report-vats our now [%base %kids ~] %$ |)]))))' \
 '/sur/hood/hoon'
 ```
 
+#### `+vats, =filt %exists`
+```
+/path/to/click -kp /path/to/pier/zod \
+$'=/  m  (strand ,vase)  ;<  our=@p  bind:m  get-our  ;<  now=@da  bind:m  get-time  (pure:m !>((crip ~(ram re [%rose [~ ~ ~] (report-vats our now ~ %exists |)]))))' \
+'/sur/hood/hoon'
+```
+
+#### `+vats %base, =verb &, =filt %running`
+```
+/path/to/click -kp /path/to/pier/zod \
+$'=/  m  (strand ,vase)  ;<  our=@p  bind:m  get-our  ;<  now=@da  bind:m  get-time  (pure:m !>((crip ~(ram re [%rose [~ ~ ~] (report-vats our now [%base ~] %exists &)]))))' \
+'/sur/hood/hoon'
+```
 ### Additional Notes
 
 #### Alternative click calls
